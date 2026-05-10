@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我爱你 - 浪漫表白</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 音频元素 -->
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        您的浏览器不支持音频播放
+    </audio>
+
+    <!-- 主容器 -->
+    <div class="container">
+        <!-- 背景装饰 -->
+        <div class="background-particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+
+        <!-- 主爱心 -->
+        <div class="heart-container" id="heartContainer">
+            <div class="heart" id="heart">
+                <div class="heart-inner"></div>
+            </div>
+            <div class="heart-glow"></div>
+        </div>
+
+        <!-- 表白文字区域 -->
+        <div class="message-container">
+            <h1 class="main-title" id="mainTitle">我爱你</h1>
+            <p class="subtitle" id="subtitle">从遇见你的那一刻起</p>
+            <div class="message-box" id="messageBox">
+                <p class="love-message" id="loveMessage">
+                    亲爱的宝贝，<br>
+                    你是我生命中最美的遇见，<br>
+                    每一个有你的日子都是晴天。<br>
+                    愿我们的爱情如这颗心一样，<br>
+                    永远炙热、永远跳动。<br>
+                    <span class="signature">—— 爱你的人</span>
+                </p>
+            </div>
+            <!-- 专属表白 -->
+            <p class="special-message">卜乖乖，爱你！爱你！</p>
+        </div>
+
+        <!-- 点击提示 -->
+        <p class="click-hint" id="clickHint">💗 点击爱心查看惊喜 💗</p>
+
+        <!-- 隐藏的惊喜内容 -->
+        <div class="surprise-container" id="surpriseContainer">
+            <div class="surprise-card">
+                <h2 class="surprise-title">💝 还有一句话想对你说 💝</h2>
+                <p class="surprise-message">
+                    你知道吗？<br>
+                    每天早上醒来想到的第一个人是你，<br>
+                    每天晚上睡前想到的最后一个人也是你。<br>
+                    你已经成为我生命中不可或缺的一部分，<br>
+                    我想和你一起走过余生的每一天。<br>
+                    <br>
+                    <strong>你愿意永远和我在一起吗？</strong>
+                </p>
+                <p class="special-message">卜乖乖，爱你！爱你！</p>
+                <div class="answer-buttons">
+                    <button class="btn btn-yes" id="yesBtn">愿意 💖</button>
+                    <button class="btn btn-no" id="noBtn">考虑一下...</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 成功确认弹窗 -->
+        <div class="success-overlay" id="successOverlay">
+            <div class="success-content">
+                <div class="success-hearts">
+                    <span>💕</span><span>💞</span><span>💗</span><span>💖</span><span>💘</span>
+                </div>
+                <h2>太好了！我好开心！</h2>
+                <p>让我们一起创造更多美好的回忆</p>
+                <p class="special-message">卜乖乖，爱你！爱你！</p>
+                <div class="success-hearts">
+                    <span>💘</span><span>💖</span><span>💗</span><span>💞</span><span>💕</span>
+                </div>
+                <button class="btn btn-back" id="backBtn">返回首页 🏠</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,580 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 字体设置 */
+body {
+    font-family: 'Noto Serif SC', serif;
+    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 50%, #ffecd2 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* 主容器 */
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+    position: relative;
+}
+
+/* 背景粒子 */
+.background-particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.particle {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ff6b9d'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E") no-repeat center;
+    background-size: contain;
+    opacity: 0.3;
+    animation: float 8s ease-in-out infinite;
+}
+
+.particle:nth-child(1) { left: 10%; animation-delay: 0s; }
+.particle:nth-child(2) { left: 20%; animation-delay: 1s; }
+.particle:nth-child(3) { left: 30%; animation-delay: 2s; }
+.particle:nth-child(4) { left: 40%; animation-delay: 3s; }
+.particle:nth-child(5) { left: 50%; animation-delay: 4s; }
+.particle:nth-child(6) { left: 60%; animation-delay: 5s; }
+.particle:nth-child(7) { left: 70%; animation-delay: 6s; }
+.particle:nth-child(8) { left: 80%; animation-delay: 7s; }
+.particle:nth-child(9) { left: 90%; animation-delay: 0.5s; }
+.particle:nth-child(10) { left: 15%; animation-delay: 3.5s; }
+.particle:nth-child(11) { left: 85%; animation-delay: 2.5s; }
+.particle:nth-child(12) { left: 55%; animation-delay: 4.5s; }
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(-20px) rotate(0deg);
+        opacity: 0.3;
+    }
+    50% {
+        transform: translateY(100px) rotate(180deg);
+        opacity: 0.6;
+    }
+}
+
+/* 爱心容器 */
+.heart-container {
+    position: relative;
+    margin-bottom: 30px;
+    z-index: 1;
+    cursor: pointer;
+}
+
+/* 爱心主体 */
+.heart {
+    width: 180px;
+    height: 180px;
+    position: relative;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.heart-inner {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a9b 50%, #ff6b9d 100%);
+    border-radius: 50% 50% 50% 50% / 58% 58% 42% 42%;
+    position: relative;
+    box-shadow: 
+        0 10px 30px rgba(238, 90, 155, 0.4),
+        0 20px 60px rgba(255, 107, 157, 0.3),
+        inset 0 -10px 20px rgba(238, 90, 155, 0.3),
+        inset 0 10px 20px rgba(255, 255, 255, 0.2);
+}
+
+.heart-inner::before,
+.heart-inner::after {
+    content: '';
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    top: 30px;
+    left: 35px;
+}
+
+.heart-inner::after {
+    width: 30px;
+    height: 30px;
+    top: 50px;
+    left: 70px;
+}
+
+/* 爱心光晕 */
+.heart-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 220px;
+    height: 220px;
+    background: radial-gradient(circle, rgba(255, 107, 157, 0.4) 0%, rgba(255, 107, 157, 0.1) 50%, transparent 70%);
+    border-radius: 50%;
+    animation: glow 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.08);
+    }
+}
+
+@keyframes glow {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.6;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.15);
+        opacity: 0.8;
+    }
+}
+
+/* 爱心点击动画 */
+.heart.clicked {
+    animation: bounce 0.6s ease-out;
+}
+
+@keyframes bounce {
+    0% {
+        transform: scale(1);
+    }
+    30% {
+        transform: scale(1.3);
+    }
+    50% {
+        transform: scale(0.9);
+    }
+    70% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* 消息容器 */
+.message-container {
+    text-align: center;
+    z-index: 1;
+    animation: fadeInUp 1s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.main-title {
+    font-size: 3.5rem;
+    color: #d63031;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-shadow: 
+        2px 2px 4px rgba(214, 48, 49, 0.3),
+        0 0 20px rgba(255, 107, 157, 0.5);
+    animation: titleGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow {
+    from {
+        text-shadow: 
+            2px 2px 4px rgba(214, 48, 49, 0.3),
+            0 0 20px rgba(255, 107, 157, 0.5);
+    }
+    to {
+        text-shadow: 
+            2px 2px 4px rgba(214, 48, 49, 0.3),
+            0 0 30px rgba(255, 107, 157, 0.8);
+    }
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #e17055;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+.message-box {
+    background: rgba(255, 255, 255, 0.85);
+    padding: 30px 40px;
+    border-radius: 20px;
+    box-shadow: 
+        0 10px 40px rgba(238, 90, 155, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    max-width: 400px;
+}
+
+.love-message {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #2d3436;
+    margin: 0;
+}
+
+.signature {
+    display: block;
+    margin-top: 20px;
+    font-style: italic;
+    color: #fd79a8;
+    font-size: 1rem;
+}
+
+/* 专属表白文字 */
+.special-message {
+    margin-top: 20px;
+    font-size: 1.2rem;
+    color: #e84393;
+    font-weight: 600;
+    animation: specialPulse 2s ease-in-out infinite;
+}
+
+@keyframes specialPulse {
+    0%, 100% {
+        opacity: 0.8;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+}
+
+/* 点击提示 */
+.click-hint {
+    margin-top: 25px;
+    font-size: 0.95rem;
+    color: #e84393;
+    animation: hintPulse 1.5s ease-in-out infinite;
+    z-index: 1;
+}
+
+@keyframes hintPulse {
+    0%, 100% {
+        opacity: 0.7;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+/* 惊喜内容容器 */
+.surprise-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 230, 240, 0.95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.5s ease;
+    padding: 20px;
+}
+
+.surprise-container.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.surprise-card {
+    background: white;
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 
+        0 20px 60px rgba(238, 90, 155, 0.3),
+        0 0 40px rgba(255, 107, 157, 0.2);
+    text-align: center;
+    max-width: 450px;
+    animation: cardAppear 0.6s ease-out;
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.surprise-title {
+    font-size: 1.5rem;
+    color: #d63031;
+    margin-bottom: 25px;
+}
+
+.surprise-message {
+    font-size: 1.15rem;
+    line-height: 1.9;
+    color: #2d3436;
+    margin-bottom: 30px;
+}
+
+.answer-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.btn {
+    padding: 15px 40px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Noto Serif SC', serif;
+}
+
+.btn-yes {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a9b 100%);
+    color: white;
+    box-shadow: 0 5px 20px rgba(238, 90, 155, 0.4);
+}
+
+.btn-yes:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(238, 90, 155, 0.5);
+}
+
+.btn-no {
+    background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+    color: #2d3436;
+    box-shadow: 0 5px 20px rgba(253, 203, 110, 0.3);
+}
+
+.btn-no:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(253, 203, 110, 0.4);
+}
+
+.btn-back {
+    background: linear-gradient(135deg, #00b894 0%, #00cec9 100%);
+    color: white;
+    box-shadow: 0 5px 20px rgba(0, 184, 148, 0.4);
+    margin-top: 20px;
+}
+
+.btn-back:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 184, 148, 0.5);
+}
+
+/* 成功弹窗 */
+.success-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 230, 240, 0.98);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.5s ease;
+}
+
+.success-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.success-content {
+    text-align: center;
+    animation: successAppear 0.8s ease-out;
+}
+
+@keyframes successAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.success-content h2 {
+    font-size: 2.5rem;
+    color: #d63031;
+    margin-bottom: 20px;
+    text-shadow: 0 0 30px rgba(255, 107, 157, 0.6);
+}
+
+.success-content p {
+    font-size: 1.3rem;
+    color: #636e72;
+    margin-bottom: 25px;
+}
+
+.success-hearts {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    animation: heartsFloat 1s ease-in-out infinite;
+}
+
+@keyframes heartsFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.success-hearts span {
+    display: inline-block;
+    animation: heartWave 1s ease-in-out infinite;
+}
+
+.success-hearts span:nth-child(2) { animation-delay: 0.1s; }
+.success-hearts span:nth-child(3) { animation-delay: 0.2s; }
+.success-hearts span:nth-child(4) { animation-delay: 0.3s; }
+.success-hearts span:nth-child(5) { animation-delay: 0.4s; }
+
+@keyframes heartWave {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .heart {
+        width: 140px;
+        height: 140px;
+    }
+
+    .heart-glow {
+        width: 180px;
+        height: 180px;
+    }
+
+    .main-title {
+        font-size: 2.5rem;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+    }
+
+    .message-box {
+        padding: 20px 25px;
+        max-width: 90%;
+    }
+
+    .love-message {
+        font-size: 1rem;
+    }
+
+    .surprise-card {
+        padding: 30px 25px;
+        max-width: 90%;
+    }
+
+    .surprise-title {
+        font-size: 1.3rem;
+    }
+
+    .surprise-message {
+        font-size: 1rem;
+    }
+
+    .btn {
+        padding: 12px 30px;
+        font-size: 1rem;
+    }
+
+    .success-content h2 {
+        font-size: 1.8rem;
+    }
+
+    .success-content p {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .heart {
+        width: 120px;
+        height: 120px;
+    }
+
+    .heart-glow {
+        width: 150px;
+        height: 150px;
+    }
+
+    .main-title {
+        font-size: 2rem;
+    }
+
+    .subtitle {
+        font-size: 0.9rem;
+    }
+
+    .message-box {
+        padding: 15px 20px;
+    }
+
+    .love-message {
+        font-size: 0.9rem;
+        line-height: 1.6;
+    }
+
+    .answer-buttons {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .success-hearts {
+        font-size: 1.5rem;
+    }
+}
